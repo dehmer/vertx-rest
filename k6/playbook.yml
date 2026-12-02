@@ -1,0 +1,45 @@
+---
+- name: Deploy k6 load test script
+  hosts: k6_workers
+  gather_facts: false
+
+  tasks:
+    - name: Remove existing k6 directory to clear old reports
+      ansible.builtin.file:
+        path: "{{ work_dir }}"
+        state: absent
+
+    - name: Ensure target directory exists for k6 tests
+      ansible.builtin.file:
+        path: "{{ work_dir }}"
+        state: directory
+        mode: '0755'
+
+    - name: Copy glyph.js to workers
+      ansible.builtin.copy:
+        src: glyph.js
+        dest: "{{ work_dir }}/glyph.js"
+        mode: '0644'
+
+- name: Run k6 workers
+  hosts: k6_workers
+  gather_facts: false
+
+  tasks:
+    - name: Run k6 slice
+      ansible.builtin.shell: >
+        ulimit -n 65000 &&
+        cd {{ work_dir }} &&
+        {{ k6 }} run
+        --execution-segment "{{ segment }}"
+        --execution-segment-sequence "{{ segment_sequence }}"
+        -e SUT={{ sut_url }}
+        glyph.js > report.txt 2>&1
+      register: k6_run
+      failed_when: k6_run.rc not in [0, 99]
+
+    - name: Fetch report to controller
+      ansible.builtin.fetch:
+        src: "{{ work_dir }}/report.txt"
+        dest: "reports/{{ inventory_hostname }}.txt"
+        flat: true

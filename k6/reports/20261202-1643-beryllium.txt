@@ -1,0 +1,59 @@
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+
+     execution: local
+        script: glyph.js
+        output: -
+
+     scenarios: (30.00%) 1 scenario, 720 max VUs, 4m30s max duration (incl. graceful stop):
+              * glyph_load: Up to 7800.00 iterations/s for 4m0s over 8 stages (maxVUs: 360-720, gracefulStop: 30s)
+
+
+  █ THRESHOLDS
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<150' p(95)=15.6ms
+    ✓ 'p(99)<200' p(99)=17.49ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 2945970 12274.869323/s
+    checks_succeeded...: 100.00% 2945970 out of 2945970
+    checks_failed......: 0.00%   0 out of 2945970
+
+    ✓ status is 200
+    ✓ content type is JSON
+
+    HTTP
+    http_req_duration..............: avg=7.94ms min=64µs    med=9.1ms  max=55.57ms p(90)=14.73ms p(95)=15.6ms
+      { expected_response:true }...: avg=7.94ms min=64µs    med=9.1ms  max=55.57ms p(90)=14.73ms p(95)=15.6ms
+    http_req_failed................: 0.00%   0 out of 1472985
+    http_reqs......................: 1472985 6137.434661/s
+
+    EXECUTION
+    iteration_duration.............: avg=7.96ms min=78.41µs med=9.12ms max=55.71ms p(90)=14.75ms p(95)=15.62ms
+    iterations.....................: 1472985 6137.434661/s
+    vus............................: 1       min=0            max=128
+    vus_max........................: 360     min=360          max=360
+
+    NETWORK
+    data_received..................: 2.2 GB  9.0 MB/s
+    data_sent......................: 111 MB  460 kB/s
+
+
+
+
+running (4m00.0s), 000/360 VUs, 1472985 complete and 0 interrupted iterations
+glyph_load ✓ [ 100% ] 000/360 VUs  4m0s  6500.01 iters/s

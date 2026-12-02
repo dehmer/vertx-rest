@@ -1,0 +1,21 @@
+- name: Check k6 workers
+  hosts: k6_workers
+  gather_facts: false
+  tasks:
+    - name: Get k6 version
+      ansible.builtin.command: "{{ k6 }} version"
+      register: k6_version
+      changed_when: false
+
+    - name: Show k6 version
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }}: {{ k6_version.stdout }}"
+
+    - name: Check file descriptor limit after raising it
+      ansible.builtin.shell: "ulimit -n 65000 && ulimit -n"
+      register: ulimit_out
+      changed_when: false
+
+    - name: Show limit
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }}: {{ ulimit_out.stdout }}"
