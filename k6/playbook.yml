@@ -31,6 +31,7 @@
         ulimit -n 65000 &&
         cd {{ work_dir }} &&
         {{ k6 }} run
+        --quiet
         --execution-segment "{{ segment }}"
         --execution-segment-sequence "{{ segment_sequence }}"
         -e SUT={{ sut_url }}
@@ -38,8 +39,25 @@
       register: k6_run
       failed_when: k6_run.rc not in [0, 99]
 
-    - name: Fetch report to controller
+    - name: Fetch reports to controller
       ansible.builtin.fetch:
-        src: "{{ work_dir }}/report.txt"
-        dest: "reports/{{ inventory_hostname }}.txt"
+        src: "{{ work_dir }}/{{ item.src }}"
+        dest: "reports/{{ inventory_hostname }}.{{ item.ext }}"
         flat: true
+      loop:
+        - { src: 'report.txt', ext: 'txt' }
+        - { src: 'summary.json', ext: 'json' }
+
+- name: Aggregate reports locally
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Run Node.js aggregation script
+      ansible.builtin.command: node aggregate.js
+      register: aggregate_output
+
+    - name: Write aggregation output to file
+      ansible.builtin.copy:
+        content: "{{ aggregate_output.stdout }}"
+        dest: reports/aggregated.txt
+        mode: '0644'

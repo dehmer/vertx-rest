@@ -1,0 +1,22 @@
+time="2026-12-05T08:50:18Z" level=warning msg="Insufficient VUs, reached 300 active VUs and cannot initialize more" executor=ramping-arrival-rate scenario=glyph_load
+     ✓ status is 200
+     ✓ content type is JSON
+
+   ✓ checks.........................: 100.00% ✓ 264880      ✗ 0     
+     data_received..................: 28 MB   393 kB/s
+     data_sent......................: 9.9 MB  142 kB/s
+     dropped_iterations.............: 4810    68.705788/s
+     http_req_blocked...............: avg=161.7µs  min=10.62µs  med=22.76µs  max=1.11s    p(90)=35.93µs  p(95)=49.89µs 
+     http_req_connecting............: avg=131.69µs min=0s       med=0s       max=1.11s    p(90)=0s       p(95)=0s      
+   ✗ http_req_duration..............: avg=57.9ms   min=599.84µs med=39.29ms  max=388.44ms p(90)=124.88ms p(95)=155.75ms
+       { expected_response:true }...: avg=57.9ms   min=599.84µs med=39.29ms  max=388.44ms p(90)=124.88ms p(95)=155.75ms
+   ✓ http_req_failed................: 0.00%   ✓ 0           ✗ 132440
+     http_req_receiving.............: avg=287.69µs min=60.46µs  med=144.73µs max=232.07ms p(90)=352.65µs p(95)=887.18µs
+     http_req_sending...............: avg=390.64µs min=26.45µs  med=66.35µs  max=73.29ms  p(90)=555.72µs p(95)=1.26ms  
+     http_req_tls_handshaking.......: avg=0s       min=0s       med=0s       max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=57.22ms  min=458.8µs  med=38.52ms  max=379.71ms p(90)=124.16ms p(95)=154.69ms
+     http_reqs......................: 132440  1891.766008/s
+     iteration_duration.............: avg=58.82ms  min=1.05ms   med=40.04ms  max=1.16s    p(90)=125.83ms p(95)=157.16ms
+     iterations.....................: 132440  1891.766008/s
+     vus............................: 6       min=1         max=299 
+     vus_max........................: 300     min=300       max=300 time="2026-12-05T08:50:51Z" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"

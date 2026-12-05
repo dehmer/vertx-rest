@@ -1,0 +1,32 @@
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+
+█ AGGREGATED k6 SUMMARY (Distributed)
+
+  ITERATIONS
+  total............: 2726255, rate: 38898/s
+  dropped..........: 20737, rate: 295.9765622958735/s
+
+  DATA
+  send.............: 204469125, rate: 2917331.634004086s
+  received.........: 565707056, rate: 8071414.664619474s
+
+  VUs
+  workers..........: hydrogen, beryllium, k6-pi-1, k6-pi-2
+  vus/min..........: 24, 0, 1, 2
+  vus/max..........: 3599, 1680, 299, 295
+  vus/value........: 2410, 1164, 6, 26
+  vus_max/min......: 3600, 1800, 300, 300
+  vus_max/max......: 3600, 1800, 300, 300
+  vus_max/value....: 3600, 1800, 300, 300
+
+  REQUESTS
+  workers..........: hydrogen, beryllium, k6-pi-1, k6-pi-2
+  total............: 2726255, rate: 38897.755120054484/s
+  duration.........: min: 0.069ms, max: 457.363265ms, avg: 52.80230026854103ms
+  p(95) / worker...: 137ms, 101ms, 156ms, 152ms
